@@ -190,8 +190,9 @@ function hist(){
   const list=games.slice().sort(byNewest);
   const vmap={};
   videos.slice().sort((x,y)=>x.ts-y.ts).forEach(v=>{const g=gameOfVideo(v);if(g)(vmap[g.id]=vmap[g.id]||[]).push(v)});
-  if(!list.length){$("v2").innerHTML='<div class="card mut">עדיין אין משחקים.</div>';return}
-  $("v2").innerHTML=list.map(g=>{
+  const pasteBar='<div class="card"><button class="btn" id="paste" style="width:100%">📋 הדבק לינק סרטון מהלוח</button><div class="mut" style="margin-top:6px">בוואצאפ: לחיצה ארוכה על ההודעה ← העתק. הסרטון ישויך למשחק האחרון.</div></div>';
+  if(!list.length){$("v2").innerHTML=pasteBar+'<div class="card mut">עדיין אין משחקים.</div>';$("paste").addEventListener("click",pasteFromClipboard);return}
+  $("v2").innerHTML=pasteBar+list.map(g=>{
     const rs=roundsOf(g), vs=vmap[g.id]||[];
     return`<div class="card"><div class="g"><span class="mut">${esc(g.date||"")}</span><button class="btn del" data-id="${g.id}">מחק</button></div>
     ${rs.map((r,i)=>{
@@ -203,6 +204,7 @@ function hist(){
     <div class="row">${vs.map((v,i)=>`<span class="vid"><a href="${esc(/^https?:\/\//i.test(v.url)?v.url:"#")}" target="_blank" rel="noopener">▶ סרטון ${i+1}</a><button class="btn del" data-vid="${v.id}" aria-label="מחק סרטון">✕</button></span>`).join("")}
       <button class="btn sec" data-addvid="${g.id}">+ סרטון</button></div>
     </div>`}).join("");
+  $("paste").addEventListener("click",pasteFromClipboard);
   document.querySelectorAll(".del[data-id]").forEach(b=>b.addEventListener("click",async()=>{
     if(!confirm("למחוק את המשחק?"))return;
     try{await deleteDoc(doc(db,"games",b.dataset.id))}catch(e){alert("המחיקה נכשלה")}
@@ -253,15 +255,26 @@ function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";cle
     tab(2);
   }
 }
-async function maybeShare(){
-  if(!shared||!firstGames||!firstVids)return;
-  const urls=shared;shared=null;
+async function saveUrls(urls){
   if(!urls.length)return toast("לא נמצא לינק בהודעה");
+  if(!db)return toast("החיבור ל-Firebase לא מוגדר");
   try{
     const n=await addVideos(urls,{});
     const g=gameOfVideo({date:today()});
     toast(!n?"הלינק כבר קיים":g?`נוספו ${n} סרטונים למשחק מתאריך ${g.date}`:"הסרטון נשמר, אין עדיין משחקים לשייך אליהם");
   }catch(e){console.error(e);toast("השמירה נכשלה: בדוק חוקי אבטחה ב-Firestore")}
+}
+async function maybeShare(){
+  if(!shared||!firstGames||!firstVids)return;
+  const urls=shared;shared=null;
+  saveUrls(urls);
+}
+// הדבקה מהלוח: אחרי "העתק" בוואצאפ
+async function pasteFromClipboard(){
+  let t="";
+  try{t=await navigator.clipboard.readText()}catch(e){t=prompt("הדבק כאן את ההודעה או הלינק:")||""}
+  if(!t)return;
+  saveUrls(extractUrls(t));
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
