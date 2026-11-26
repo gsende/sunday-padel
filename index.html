@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>פאדל יום ראשון</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f8f4e">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate%28-35%2032%2032%29%22%3E%3Crect%20x%3D%2219%22%20y%3D%223%22%20width%3D%2226%22%20height%3D%2236%22%20rx%3D%2213%22%20fill%3D%22%232f8f4e%22%20stroke%3D%22%231b5e33%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2219%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2226%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2219%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2219%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2226%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Crect%20x%3D%2229%22%20y%3D%2239%22%20width%3D%226%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22%238a5a2b%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%2210%22%20fill%3D%22%23d7e84b%22%20stroke%3D%22%238a9a1e%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M39.5%2045c6%204%2012%204%2017%200%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f6f7f2;--card:#fff;--tx:#1b2a1b;--mut:#6b7a6b;--ac:#2f8f4e;--ac2:#d6f0dd;--bd:#dfe5da;--bad:#c0392b}
@@ -40,6 +43,9 @@ tr.first td{background:var(--ac2)}
 .win{color:var(--ac);font-weight:700}
 .mut{color:var(--mut);font-size:13px}
 .hr{border-top:1px dashed var(--bd);margin:10px 0}
+.vid{display:inline-flex;align-items:center;background:var(--ac2);border-radius:20px;padding:2px 4px 2px 12px}
+.vid a{color:var(--tx);text-decoration:none;font-size:14px;font-weight:600;padding:6px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;max-width:90%;text-align:center;z-index:9;display:none}
 </style>
 </head>
 <body>
@@ -53,6 +59,7 @@ tr.first td{background:var(--ac2)}
 <div id="v0"></div>
 <div id="v1" hidden></div>
 <div id="v2" hidden></div>
+<div id="toast"></div>
 </div>
 
 <script type="module">
@@ -72,7 +79,7 @@ const firebaseConfig = {
 
 const REG=["גידו","דרור","צח","פונס"], CAS=["סנקש","דני","רז","ערן","אחר"], ALL=REG.concat(CAS);
 const MAXROUNDS=6, MAXSETS=5;
-let games=[], db=null;
+let games=[], videos=[], db=null, firstGames=false, firstVids=false, shared=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -180,24 +187,84 @@ function table(){
 }
 
 function hist(){
-  const list=games.slice().sort((x,y)=>(y.date||"").localeCompare(x.date||"")||y.ts-x.ts);
+  const list=games.slice().sort(byNewest);
+  const vmap={};
+  videos.slice().sort((x,y)=>x.ts-y.ts).forEach(v=>{const g=gameOfVideo(v);if(g)(vmap[g.id]=vmap[g.id]||[]).push(v)});
   if(!list.length){$("v2").innerHTML='<div class="card mut">עדיין אין משחקים.</div>';return}
   $("v2").innerHTML=list.map(g=>{
-    const rs=roundsOf(g);
+    const rs=roundsOf(g), vs=vmap[g.id]||[];
     return`<div class="card"><div class="g"><span class="mut">${esc(g.date||"")}</span><button class="btn del" data-id="${g.id}">מחק</button></div>
     ${rs.map((r,i)=>{
       let sa=0,sb=0;r.sets.forEach(s=>s.a>s.b?sa++:sb++);
       return`${i?'<div class="hr"></div>':""}
       <div class="${sa>sb?"win":""}">${esc(r.a.join(" + "))}</div><div class="vs">נגד</div><div class="${sb>sa?"win":""}">${esc(r.b.join(" + "))}</div>
       <div class="row">${r.sets.map(s=>`<span class="score">${s.a}:${s.b}</span>`).join(" · ")}<span class="mut">(סטים ${sa}-${sb})</span></div>`}).join("")}
+    <div class="hr"></div>
+    <div class="row">${vs.map((v,i)=>`<span class="vid"><a href="${esc(/^https?:\/\//i.test(v.url)?v.url:"#")}" target="_blank" rel="noopener">▶ סרטון ${i+1}</a><button class="btn del" data-vid="${v.id}" aria-label="מחק סרטון">✕</button></span>`).join("")}
+      <button class="btn sec" data-addvid="${g.id}">+ סרטון</button></div>
     </div>`}).join("");
   document.querySelectorAll(".del[data-id]").forEach(b=>b.addEventListener("click",async()=>{
     if(!confirm("למחוק את המשחק?"))return;
     try{await deleteDoc(doc(db,"games",b.dataset.id))}catch(e){alert("המחיקה נכשלה")}
   }));
+  document.querySelectorAll("[data-vid]").forEach(b=>b.addEventListener("click",async()=>{
+    if(!confirm("למחוק את הסרטון?"))return;
+    try{await deleteDoc(doc(db,"videos",b.dataset.vid))}catch(e){alert("המחיקה נכשלה")}
+  }));
+  document.querySelectorAll("[data-addvid]").forEach(b=>b.addEventListener("click",async()=>{
+    const urls=extractUrls(prompt("הדבק לינק לסרטון (או את כל ההודעה):")||"");
+    if(!urls.length)return;
+    try{const n=await addVideos(urls,{gameId:b.dataset.addvid});toast(n?`נוספו ${n} סרטונים`:"הלינק כבר קיים")}catch(e){toast("השמירה נכשלה")}
+  }));
 }
 
 function render(){if(!$("v1").hidden)table();if(!$("v2").hidden)hist()}
+
+/* ---- סרטונים ---- */
+const byNewest=(x,y)=>(y.date||"").localeCompare(x.date||"")||y.ts-x.ts;
+// סרטון משויך למשחק שנבחר ידנית, ואחרת ליום המשחק האחרון שלא אחרי תאריך הסרטון
+function gameOfVideo(v){
+  if(v.gameId){const g=games.find(x=>x.id===v.gameId);if(g)return g}
+  const sorted=games.slice().sort(byNewest);
+  return sorted.find(g=>(g.date||"")<=(v.date||""))||sorted[0]||null;
+}
+function extractUrls(s){
+  const m=String(s).match(/https?:\/\/[^\s<>"']+/g)||[];
+  return [...new Set(m.map(u=>u.replace(/[.,;:!?)\]]+$/,"")))];
+}
+async function addVideos(urls,extra){
+  const have=new Set(videos.map(v=>v.url));let n=0;
+  for(const url of urls){
+    if(have.has(url))continue;
+    await addDoc(collection(db,"videos"),{url,date:today(),ts:Date.now()+n,...extra});
+    have.add(url);n++;
+  }
+  return n;
+}
+let toastT;
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>e.style.display="none",4000)}
+
+// קבלת לינקים מ"שתף" של אנדרואיד (share_target)
+{
+  const sp=new URLSearchParams(location.search);
+  if(sp.has("text")||sp.has("url")||sp.has("title")){
+    shared=extractUrls([sp.get("title"),sp.get("text"),sp.get("url")].filter(Boolean).join(" "));
+    history.replaceState(null,"",location.pathname);
+    tab(2);
+  }
+}
+async function maybeShare(){
+  if(!shared||!firstGames||!firstVids)return;
+  const urls=shared;shared=null;
+  if(!urls.length)return toast("לא נמצא לינק בהודעה");
+  try{
+    const n=await addVideos(urls,{});
+    const g=gameOfVideo({date:today()});
+    toast(!n?"הלינק כבר קיים":g?`נוספו ${n} סרטונים למשחק מתאריך ${g.date}`:"הסרטון נשמר, אין עדיין משחקים לשייך אליהם");
+  }catch(e){console.error(e);toast("השמירה נכשלה: בדוק חוקי אבטחה ב-Firestore")}
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
 buildForm();
 
 if(firebaseConfig.apiKey==="PASTE_HERE"){
@@ -205,8 +272,11 @@ if(firebaseConfig.apiKey==="PASTE_HERE"){
 }else{
   try{
     db=getFirestore(initializeApp(firebaseConfig));
+    onSnapshot(collection(db,"videos"),snap=>{
+      videos=snap.docs.map(d=>({id:d.id,...d.data()}));firstVids=true;render();maybeShare();
+    },e=>{console.error(e);firstVids=true;toast("שגיאת קריאה בסרטונים: בדוק את חוקי האבטחה ב-Firestore");maybeShare()});
     onSnapshot(collection(db,"games"),snap=>{
-      games=snap.docs.map(d=>({id:d.id,...d.data()}));render();
+      games=snap.docs.map(d=>({id:d.id,...d.data()}));firstGames=true;render();maybeShare();
     },e=>{console.error(e);const m=$("msg");if(m){m.className="msg err";m.textContent="שגיאת קריאה: בדוק את חוקי האבטחה ב-Firestore."}});
   }catch(e){console.error(e)}
 }
