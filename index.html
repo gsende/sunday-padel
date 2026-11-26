@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פאדל יום ראשון</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20transform%3D%22rotate%28-35%2032%2032%29%22%3E%3Crect%20x%3D%2219%22%20y%3D%223%22%20width%3D%2226%22%20height%3D%2236%22%20rx%3D%2213%22%20fill%3D%22%232f8f4e%22%20stroke%3D%22%231b5e33%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2219%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2226%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2219%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2226%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2212%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2219%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2226%22%20r%3D%221.8%22%20fill%3D%22%23d6f0dd%22/%3E%3Crect%20x%3D%2229%22%20y%3D%2239%22%20width%3D%226%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22%238a5a2b%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%2210%22%20fill%3D%22%23d7e84b%22%20stroke%3D%22%238a9a1e%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M39.5%2045c6%204%2012%204%2017%200%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f7f2;--card:#fff;--tx:#1b2a1b;--mut:#6b7a6b;--ac:#2f8f4e;--ac2:#d6f0dd;--bd:#dfe5da;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#121a14;--card:#1b261e;--tx:#e8f0e8;--mut:#93a493;--ac:#4fc277;--ac2:#23402c;--bd:#2c3b30;--bad:#ef6b5b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:8px 0 12px}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.round{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:10px 0;background:var(--bg)}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+select,input{font-size:16px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+select{flex:1;min-width:110px}
+input[type=number]{width:60px;text-align:center}
+input[type=date]{flex:1}
+.vs{text-align:center;color:var(--mut);font-size:13px;margin:4px 0}
+.lbl{font-size:13px;color:var(--mut);margin-top:8px}
+.rt{font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
+.btn.sec{background:var(--ac2);color:var(--tx)}
+.btn.del{background:transparent;color:var(--bad);padding:4px 8px;font-size:13px}
+.msg{font-size:14px;margin:6px 0}.err{color:var(--bad)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px}
+td.n{text-align:right;font-weight:600}
+tr.first td{background:var(--ac2)}
+.g{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.score{font-weight:700;direction:ltr;display:inline-block}
+.win{color:var(--ac);font-weight:700}
+.mut{color:var(--mut);font-size:13px}
+.hr{border-top:1px dashed var(--bd);margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🎾 פאדל יום ראשון</h1>
+<nav>
+<button id="t0" class="on">הכנס ניקוד</button>
+<button id="t1">טבלה ונתונים</button>
+<button id="t2">היסטוריה</button>
+</nav>
+<div id="v0"></div>
+<div id="v1" hidden></div>
+<div id="v2" hidden></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ===== הדבק כאן את firebaseConfig מהקונסולה של Firebase ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCR7_CbngxlYEPf9ZQyygguCrriW70YFJQ",
+  authDomain: "sunday-padel-a306a.firebaseapp.com",
+  projectId: "sunday-padel-a306a",
+  storageBucket: "sunday-padel-a306a.firebasestorage.app",
+  messagingSenderId: "121397899662",
+  appId: "1:121397899662:web:9266448a363e04f47874df"
+};
+/* ================================================================ */
+
+const REG=["גידו","דרור","צח","פונס"], CAS=["סנקש","דני","רז","ערן","אחר"], ALL=REG.concat(CAS);
+const MAXROUNDS=6, MAXSETS=5;
+let games=[], db=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+/* ---- form state ---- */
+const newRound=p=>({p:p||REG.slice(),sets:[["",""],["",""],["",""]]});
+let form={date:today(),rounds:[newRound()]};
+
+function tab(i){[0,1,2].forEach(k=>{$("t"+k).classList.toggle("on",k===i);$("v"+k).hidden=k!==i});render()}
+[0,1,2].forEach(i=>$("t"+i).addEventListener("click",()=>tab(i)));
+
+const opts=sel=>ALL.map(p=>`<option${p===sel?" selected":""}>${p}</option>`).join("");
+
+function buildForm(msgText,isErr){
+  $("v0").innerHTML=`<div class="card">
+  <div class="row"><label>תאריך</label><input type="date" id="date" value="${form.date}"></div>
+  ${form.rounds.map((r,ri)=>`<div class="round">
+    <div class="rt"><span>זוגות ${ri+1}</span>${form.rounds.length>1?`<button class="btn del" data-act="delround" data-r="${ri}">הסר</button>`:""}</div>
+    <div class="lbl">זוג א׳</div>
+    <div class="row"><select data-r="${ri}" data-p="0">${opts(r.p[0])}</select><select data-r="${ri}" data-p="1">${opts(r.p[1])}</select></div>
+    <div class="vs">נגד</div>
+    <div class="lbl">זוג ב׳</div>
+    <div class="row"><select data-r="${ri}" data-p="2">${opts(r.p[2])}</select><select data-r="${ri}" data-p="3">${opts(r.p[3])}</select></div>
+    <div class="lbl">תוצאות לפי סטים (זוג א׳ : זוג ב׳)</div>
+    ${r.sets.map((s,si)=>`<div class="row"><span>סט ${si+1}</span>
+      <input type="number" min="0" max="20" inputmode="numeric" data-r="${ri}" data-s="${si}" data-side="0" value="${s[0]}"> :
+      <input type="number" min="0" max="20" inputmode="numeric" data-r="${ri}" data-s="${si}" data-side="1" value="${s[1]}"></div>`).join("")}
+    ${r.sets.length<MAXSETS?`<div class="row"><button class="btn sec" data-act="addset" data-r="${ri}">+ סט</button></div>`:""}
+  </div>`).join("")}
+  <div class="row">
+    ${form.rounds.length<MAXROUNDS?`<button class="btn sec" id="addround">🔄 החלפת זוגות (סבב נוסף)</button>`:""}
+    <button class="btn" id="save">שמור משחק</button>
+  </div>
+  <div class="msg${isErr?" err":""}" id="msg">${msgText||""}</div></div>`;
+
+  $("date").addEventListener("input",e=>{form.date=e.target.value});
+  document.querySelectorAll("#v0 select").forEach(el=>el.addEventListener("change",e=>{form.rounds[+el.dataset.r].p[+el.dataset.p]=e.target.value}));
+  document.querySelectorAll("#v0 input[type=number]").forEach(el=>el.addEventListener("input",e=>{form.rounds[+el.dataset.r].sets[+el.dataset.s][+el.dataset.side]=e.target.value}));
+  document.querySelectorAll("#v0 [data-act]").forEach(el=>el.addEventListener("click",()=>{
+    const ri=+el.dataset.r;
+    if(el.dataset.act==="addset")form.rounds[ri].sets.push(["",""]);
+    if(el.dataset.act==="delround")form.rounds.splice(ri,1);
+    buildForm();
+  }));
+  const ar=$("addround");
+  if(ar)ar.addEventListener("click",()=>{
+    const last=form.rounds[form.rounds.length-1];
+    form.rounds.push({p:last.p.slice(),sets:[["",""],["",""]]});
+    buildForm();
+  });
+  $("save").addEventListener("click",save);
+}
+
+async function save(){
+  const fail=t=>buildForm(esc(t),true);
+  const rounds=[];
+  for(let ri=0;ri<form.rounds.length;ri++){
+    const r=form.rounds[ri], tag=form.rounds.length>1?`זוגות ${ri+1}: `:"";
+    const A=[r.p[0],r.p[1]],B=[r.p[2],r.p[3]];
+    const named=A.concat(B).filter(p=>p!=="אחר");
+    if(new Set(named).size!==named.length)return fail(tag+"אותו שחקן מופיע פעמיים");
+    const sets=[];
+    for(let si=0;si<r.sets.length;si++){
+      const a=r.sets[si][0],b=r.sets[si][1];
+      if(a===""&&b==="")continue;
+      if(a===""||b==="")return fail(`${tag}סט ${si+1} חסר תוצאה`);
+      if(+a===+b)return fail(`${tag}סט ${si+1} – אין תיקו בסט`);
+      sets.push({a:+a,b:+b});
+    }
+    if(!sets.length){
+      if(form.rounds.length>1)continue; // סבב נוסף ריק מדולג
+      return fail("הכנס לפחות סט אחד");
+    }
+    rounds.push({a:A,b:B,sets});
+  }
+  if(!rounds.length)return fail("הכנס לפחות סט אחד");
+  if(!db)return fail("החיבור ל-Firebase לא מוגדר.");
+  try{
+    await addDoc(collection(db,"games"),{date:form.date,rounds,ts:Date.now()});
+    form={date:form.date,rounds:[newRound()]};
+    buildForm("נשמר ✓",false);
+  }catch(e){fail("השמירה נכשלה: "+(e&&e.message||e))}
+}
+
+/* תמיכה גם במשחקים ישנים (a,b,sets) וגם בחדשים (rounds) */
+const roundsOf=g=>g.rounds||[{a:g.a,b:g.b,sets:g.sets}];
+
+function stats(){
+  const S={};REG.concat(CAS.filter(p=>p!=="אחר")).forEach(p=>S[p]={n:p,gp:0,w:0,sw:0,sl:0,gw:0,gl:0});
+  games.forEach(g=>roundsOf(g).forEach(r=>{
+    let sa=0,sb=0,ga=0,gb=0;
+    r.sets.forEach(s=>{ga+=s.a;gb+=s.b;s.a>s.b?sa++:sb++});
+    const upd=(team,sW,sL,gW,gL,won)=>team.forEach(p=>{const s=S[p];if(!s)return;s.gp++;s.sw+=sW;s.sl+=sL;s.gw+=gW;s.gl+=gL;if(won)s.w++});
+    upd(r.a,sa,sb,ga,gb,sa>sb);upd(r.b,sb,sa,gb,ga,sb>sa);
+  }));
+  return Object.values(S).filter(s=>s.gp>0||REG.includes(s.n)).sort((x,y)=>y.sw-x.sw||(y.gw-y.gl)-(x.gw-x.gl)||y.gw-x.gw);
+}
+
+function table(){
+  const r=stats();
+  $("v1").innerHTML=`<div class="card scroll"><table><tr><th>#</th><th style="text-align:right">שחקן</th><th>מפגשים</th><th>ניצחונות</th><th>סטים</th><th>הפרש משחקונים</th></tr>
+  ${r.map((s,i)=>{const d=s.gw-s.gl;return`<tr class="${i===0&&s.gp?"first":""}"><td>${i+1}</td><td class="n">${esc(s.n)}</td><td>${s.gp}</td><td>${s.w}</td><td dir="ltr">${s.sw}-${s.sl}</td><td dir="ltr">${d>0?"+":""}${d}</td></tr>`}).join("")}</table>
+  <p class="mut">דירוג: קודם כל לפי מספר סטים שנוצחו, ובתיקו לפי הפרש משחקונים. "אחר" לא נכלל. כל סבב זוגות נספר כמפגש נפרד, והסטים והמשחקונים נספרים לכל שחקן אישית.</p></div>
+  <div class="card"><b>ערבי משחק:</b> ${games.length}</div>`;
+}
+
+function hist(){
+  const list=games.slice().sort((x,y)=>(y.date||"").localeCompare(x.date||"")||y.ts-x.ts);
+  if(!list.length){$("v2").innerHTML='<div class="card mut">עדיין אין משחקים.</div>';return}
+  $("v2").innerHTML=list.map(g=>{
+    const rs=roundsOf(g);
+    return`<div class="card"><div class="g"><span class="mut">${esc(g.date||"")}</span><button class="btn del" data-id="${g.id}">מחק</button></div>
+    ${rs.map((r,i)=>{
+      let sa=0,sb=0;r.sets.forEach(s=>s.a>s.b?sa++:sb++);
+      return`${i?'<div class="hr"></div>':""}
+      <div class="${sa>sb?"win":""}">${esc(r.a.join(" + "))}</div><div class="vs">נגד</div><div class="${sb>sa?"win":""}">${esc(r.b.join(" + "))}</div>
+      <div class="row">${r.sets.map(s=>`<span class="score">${s.a}:${s.b}</span>`).join(" · ")}<span class="mut">(סטים ${sa}-${sb})</span></div>`}).join("")}
+    </div>`}).join("");
+  document.querySelectorAll(".del[data-id]").forEach(b=>b.addEventListener("click",async()=>{
+    if(!confirm("למחוק את המשחק?"))return;
+    try{await deleteDoc(doc(db,"games",b.dataset.id))}catch(e){alert("המחיקה נכשלה")}
+  }));
+}
+
+function render(){if(!$("v1").hidden)table();if(!$("v2").hidden)hist()}
+buildForm();
+
+if(firebaseConfig.apiKey==="PASTE_HERE"){
+  buildForm("יש להדביק את firebaseConfig בקובץ index.html.",true);
+}else{
+  try{
+    db=getFirestore(initializeApp(firebaseConfig));
+    onSnapshot(collection(db,"games"),snap=>{
+      games=snap.docs.map(d=>({id:d.id,...d.data()}));render();
+    },e=>{console.error(e);const m=$("msg");if(m){m.className="msg err";m.textContent="שגיאת קריאה: בדוק את חוקי האבטחה ב-Firestore."}});
+  }catch(e){console.error(e)}
+}
+</script>
+</body>
+</html>
