@@ -180,9 +180,9 @@ function stats(){
 
 function table(){
   const r=stats();
-  $("v1").innerHTML=`<div class="card scroll"><table><tr><th>#</th><th style="text-align:right">שחקן</th><th>מפגשים</th><th>ניצחונות</th><th>סטים</th><th>הפרש משחקונים</th></tr>
-  ${r.map((s,i)=>{const d=s.gw-s.gl;return`<tr class="${i===0&&s.gp?"first":""}"><td>${i+1}</td><td class="n">${esc(s.n)}</td><td>${s.gp}</td><td>${s.w}</td><td dir="ltr">${s.sw}-${s.sl}</td><td dir="ltr">${d>0?"+":""}${d}</td></tr>`}).join("")}</table>
-  <p class="mut">דירוג: קודם כל לפי מספר סטים שנוצחו, ובתיקו לפי הפרש משחקונים. "אחר" לא נכלל. כל סבב זוגות נספר כמפגש נפרד, והסטים והמשחקונים נספרים לכל שחקן אישית.</p></div>
+  $("v1").innerHTML=`<div class="card scroll"><table><tr><th>#</th><th style="text-align:right">שחקן</th><th>מפגשים</th><th>ניצחונות</th><th>סטים</th><th>% סטים</th><th>הפרש משחקונים</th></tr>
+  ${r.map((s,i)=>{const d=s.gw-s.gl,ts=s.sw+s.sl,pct=ts?Math.round(100*s.sw/ts)+"%":"–";return`<tr class="${i===0&&s.gp?"first":""}"><td>${i+1}</td><td class="n">${esc(s.n)}</td><td>${s.gp}</td><td>${s.w}</td><td dir="ltr">${s.sw}-${s.sl}</td><td dir="ltr">${pct}</td><td dir="ltr">${d>0?"+":""}${d}</td></tr>`}).join("")}</table>
+  <p class="mut">דירוג: קודם כל לפי מספר סטים שנוצחו, ובתיקו לפי הפרש משחקונים. "% סטים" = סטים שנוצחו מתוך כל הסטים ששוחקו. "אחר" לא נכלל. כל סבב זוגות נספר כמפגש נפרד, והסטים והמשחקונים נספרים לכל שחקן אישית.</p></div>
   <div class="card"><b>ערבי משחק:</b> ${games.length}</div>`;
 }
 
